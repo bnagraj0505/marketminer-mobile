@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="js/engine.js?v=2026.11.10b"></script>
+<script src="js/mmshell.js?v=2026.11.12"></script>
+<script src="js/angel.js?v=2026.11.10b"></script>
+<script src="js/desk.js?v=2026.11.10b"></script>
+<script src="js/lab.js?v=2026.11.10b"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
+<title>MarketMiner · Market OB</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg0:#06080f;--bg1:#0d1117;--bg2:#131a27;--bdr:#1b2536;--bdr2:#263450;--t1:#e2e8f0;--t2:#8b9ab5;--t3:#5b6b85;--g:#16a34a;--g2:#00e676;--r:#dc2626;--r2:#ff5252;--a:#ffab00;--cy:#18ffff;--gd:#FFD700;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:13px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg0);color:var(--t1);min-height:100vh;overflow-x:hidden}
+.header{position:sticky;top:0;z-index:50;background:rgba(6,8,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr);padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:800;font-size:1.3rem;letter-spacing:-.5px}.logo .m{color:var(--cy)}.logo .s{color:var(--gd)}.logo small{font:600 .7rem var(--mono);color:var(--t3);margin-left:8px}
+.hr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--bg2);border:1px solid var(--bdr2);color:var(--t2);padding:6px 11px;border-radius:6px;cursor:pointer;font:600 .74rem var(--mono);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.gold{background:rgba(255,215,0,.1);border-color:rgba(255,215,0,.45);color:var(--gd)}.btn.sm{padding:3px 8px;font-size:.68rem}.btn:disabled{opacity:.4}
+main{padding:12px 16px 40px;max-width:1500px;margin:0 auto}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.ctl select,.ctl input{background:var(--bg1);border:1px solid var(--bdr2);color:var(--t1);padding:7px 9px;border-radius:6px;font:600 .8rem var(--mono);max-width:100%}
+.tfs{display:flex;border:1px solid var(--bdr2);border-radius:7px;overflow:hidden}
+.tfs button{background:var(--bg1);border:0;border-right:1px solid var(--bdr2);color:var(--t2);padding:7px 10px;font:700 .74rem var(--mono);cursor:pointer}
+.tfs button:last-child{border-right:0}.tfs button.on{background:rgba(255,215,0,.12);color:var(--gd)}
+.cd{background:var(--bg1);border:1px solid var(--bdr);border-radius:9px;padding:12px;min-width:0;margin-bottom:12px}
+.cd h3{font:800 .74rem var(--mono);text-transform:uppercase;letter-spacing:.5px;color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.nt{color:var(--t3)}.up{color:var(--g2)}.dn{color:var(--r2)}.am{color:var(--a)}
+#chartBox{position:relative;border:1px solid var(--bdr);border-radius:9px;overflow:hidden;background:#0d1117}
+#chart{height:520px}
+#title{position:absolute;top:10px;left:12px;z-index:3;pointer-events:none;font:800 .9rem var(--mono);color:#cbd5e1;background:rgba(13,17,23,.65);padding:5px 9px;border-radius:7px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font:600 .78rem var(--mono);margin:10px 0}
+.stats b{font-weight:800}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font:600 .78rem var(--mono)}
+.sig div{background:var(--bg2);border:1px solid var(--bdr);border-radius:7px;padding:7px 9px}.sig small{display:block;color:var(--t3);font-size:.64rem;text-transform:uppercase;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font:600 .74rem var(--mono)}th,td{padding:7px 8px;border-bottom:1px solid var(--bdr);text-align:left;white-space:nowrap}
+th{color:var(--t3);font-size:.64rem;text-transform:uppercase}tr.row{cursor:pointer}tr.row:hover{background:var(--bg2)}td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--bdr2);border-top-color:var(--gd);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+.una{padding:60px 16px;text-align:center;color:var(--t2);font:700 .9rem var(--mono)}.una small{display:block;margin-top:6px;color:var(--t3);font-weight:500}
+@media(max-width:700px){#chart{height:420px}}
+#title{top:auto;bottom:34px}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo"><span class="m">Market</span><span class="s">Miner</span><small>MARKET OB · CRYPTO</small></div>
+  <div class="hr"><a class="btn" href="index.html">← Dashboard</a><a class="btn" href="crypto.html">₿ Crypto</a></div>
+</header>
+<main>
+  <div class="ctl">
+    <select id="grp" onchange="fillMarkets(true)"></select>
+    <select id="mkt" onchange="pick(this.value)"></select>
+    <div class="tfs" id="tfs"></div>
+    <span id="busy"></span>
+  </div>
+  <div id="mbBar" style="margin:6px 0"></div>
+  <div id="chartBox"><div id="chart"></div><div id="title"></div></div>
+  <div id="scanPane" style="margin-top:12px"></div>
+</main>
+<script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+<script src="js/bot.js?v=2026.11.10b"></script>
+<script src="js/msbob.js?v=2026.11.10c"></script>
+<script src="js/markets.js?v=2026.11.10b"></script>
+<script src="js/chartctl.js?v=2026.11.10b"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TFS=["1m","3m","5m","15m","30m","1h","4h","1d"],IST=19800;
+const LS={get:(k,d)=>{try{const v=localStorage.getItem("mmob."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem("mmob."+k,JSON.stringify(v))}catch(e){}}};
+let TF=LS.get("tf","5m"),SYM=LS.get("sym","DELTAF:BTCUSD"),GROUPS={},chart,cs,LAST=null,SEQ=0;
+const crypto=o=>Object.fromEntries(Object.entries(o).filter(([k])=>/Delta/.test(k)));
+const dp=x=>{const a=Math.abs(x);return a>=10?2:a>=1?4:6};
+function mkChart(){
+  $("chart").innerHTML="";
+  chart=LightweightCharts.createChart($("chart"),{layout:{background:{color:"#0d1117"},textColor:"#94a3b8"},grid:{vertLines:{color:"#141b29"},horzLines:{color:"#141b29"}},
+    rightPriceScale:{borderColor:"#263450"},timeScale:{borderColor:"#263450",timeVisible:true,secondsVisible:false,rightOffset:8},crosshair:{mode:0}});
+  cs=chart.addCandlestickSeries({upColor:"#089981",downColor:"#f23645",wickUpColor:"#089981",wickDownColor:"#f23645",borderVisible:false});
+  new ResizeObserver(()=>chart.applyOptions({width:$("chart").clientWidth})).observe($("chart"));
+  window.MBH=MMMSB.attach(chart,cs,{box:$("chartBox"),plot:$("chart"),bar:$("mbBar"),symbol:()=>LAST&&LAST.symbol,tf:()=>LAST&&LAST.tf,tz:()=>IST});
+  try{MMCTL.attach(chart,{box:$("chartBox"),plot:$("chart"),last:()=>LAST&&LAST.candles.length?{time:LAST.candles[LAST.candles.length-1].time,tf:LAST.tf,market:LAST.market}:null})}catch(e){}
+}
+async function load(keep){
+  const n=++SEQ;$("busy").innerHTML='<span class="spin"></span>';
+  try{
+    const r=await fetch(`/api/lab/candles?symbol=${encodeURIComponent(SYM)}&tf=${TF}&bars=600`),d=await r.json();
+    if(!r.ok)throw new Error(d.detail||r.statusText);
+    if(n!==SEQ)return;
+    if(!d.candles||!d.candles.length)throw new Error("No candles for this market");
+    LAST=d;if(!chart)mkChart();
+    const last=d.candles[d.candles.length-1].close;
+    cs.applyOptions({priceFormat:{type:"price",precision:dp(last),minMove:Math.pow(10,-dp(last))}});
+    cs.setData(d.candles.map(c=>({time:c.time+IST,open:c.open,high:c.high,low:c.low,close:c.close})));
+    if(!keep)chart.timeScale().setVisibleLogicalRange({from:d.candles.length-160,to:d.candles.length+8});
+    $("title").textContent=`Market OB · ${MMK.label(SYM)} · ${TF}`;
+  }catch(e){if(n===SEQ){if(window.MBH)MBH.detach();chart=null;LAST=null;$("chart").innerHTML=`<div class="una">DATA UNAVAILABLE<small>${esc(e.message)}</small></div>`;$("title").textContent=""}}
+  finally{if(n===SEQ)$("busy").innerHTML=""}
+}
+function pick(v){if(!v)return;SYM=v;LS.set("sym",v);fillMarkets(false);load()}
+function setTF(t){TF=t;LS.set("tf",t);document.querySelectorAll("#tfs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));load()}
+function fillGroups(){const keys=Object.keys(GROUPS),cur=$("grp").value||keys.find(k=>GROUPS[k].includes(SYM));
+  $("grp").innerHTML=keys.map(k=>`<option ${k===cur?"selected":""}>${esc(k)}</option>`).join("")}
+function fillMarkets(go){const l=GROUPS[$("grp").value]||[];
+  $("mkt").innerHTML=(l.includes(SYM)?"":'<option value="">— pick a market —</option>')+l.map(s=>`<option value="${esc(s)}" ${s===SYM?"selected":""}>${esc(MMK.label(s))}</option>`).join("");
+  if(go&&l.length)pick(l[0])}
+const scanner=()=>MMMSB.pane($("scanPane"),{groups:()=>GROUPS,open:(s,tf)=>{SYM=s;LS.set("sym",s);const g=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s));if(g)$("grp").value=g;fillMarkets(false);setTF(tf);scrollTo(0,0)}});
+$("tfs").innerHTML=TFS.map(t=>`<button data-t="${t}" class="${t===TF?"on":""}" onclick="setTF('${t}')">${t}</button>`).join("");
+GROUPS=crypto(MMK.GROUPS);fillGroups();fillMarkets(false);scanner();load();
+setInterval(()=>{if(document.visibilityState==="visible")load(true)},30000);
+MMK.loadDelta().then(o=>{Object.assign(GROUPS,crypto(o));fillGroups();fillMarkets(false);scanner()}).catch(()=>{});
+</script>
+</body>
+</html>
